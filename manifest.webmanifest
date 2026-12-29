@@ -1,0 +1,17 @@
+{
+  "name": "LEONIDA MAP – GTA VI Explorer",
+  "short_name": "Leonida Map",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#0d1218",
+  "theme_color": "#10151b",
+  "description": "Guía interactiva independiente de Leonida para GTA VI.",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
