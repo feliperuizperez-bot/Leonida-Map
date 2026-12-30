@@ -1,99 +1,187 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#10151b">
-<meta name="description" content="Guía interactiva de Leonida para GTA VI">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="icon" href="icon.svg" type="image/svg+xml">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d1218">
 <title>LEONIDA MAP</title>
 <style>
-:root{color-scheme:dark;--bg:#0d1218;--panel:#151e27;--panel2:#1d2934;--line:#2c3b48;--muted:#9aabb8;--text:#f2f6f8;--pink:#ff5577;--blue:#55b8ff;--green:#55d69a;--gold:#ffc45b;--purple:#b99aff}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
-header{position:sticky;top:0;z-index:5;background:#10151bf2;border-bottom:1px solid var(--line);padding:env(safe-area-inset-top) 16px 12px}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand h1{font-size:21px;letter-spacing:3px;margin:9px 0 2px}.brand small{color:var(--muted);letter-spacing:1.6px}
-.pill{font-size:10px;color:#8ce5b5;border:1px solid #286747;border-radius:20px;padding:5px 8px;white-space:nowrap}
-nav{display:flex;gap:8px;padding:10px 12px;overflow:auto;background:#111820;position:sticky;top:62px;z-index:4}
-nav button,.chip,.action{border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:11px;padding:9px 12px;font:inherit;white-space:nowrap}
-nav button.active{background:#263b49;border-color:#5a879f}
-main{padding:14px;max-width:850px;margin:auto}.view{display:none}.view.active{display:block}
-h2{font-size:18px;margin:8px 0 12px}.sub{color:var(--muted);font-size:13px;line-height:1.45}
-.search{width:100%;padding:13px 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--text);font:inherit;margin:10px 0}
-.filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
-.filter{display:flex;align-items:center;gap:8px;padding:10px;border:1px solid var(--line);border-radius:11px;background:var(--panel);font-size:13px}
-.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}.main{background:var(--pink)}.side{background:var(--blue)}.poi{background:var(--green)}.secret{background:var(--gold)}.activity{background:var(--purple)}
-.mapbox{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#18242b}
-.map-art{min-height:290px;position:relative;padding:16px;background:radial-gradient(ellipse at 68% 28%,#31504c 0 13%,transparent 14%),radial-gradient(ellipse at 30% 65%,#314b43 0 18%,transparent 19%),linear-gradient(145deg,#1d3535,#172b31 45%,#253b3a);isolation:isolate}
-.map-art:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(32deg,transparent 0 35px,#8db3a01a 36px 38px),repeating-linear-gradient(112deg,transparent 0 54px,#8db3a014 55px 57px);z-index:-1}
-.map-title{font-size:12px;letter-spacing:3px;color:#c9d8d1}.map-note{position:absolute;bottom:14px;left:14px;right:14px;background:#0d1516dd;border:1px solid #52665c;border-radius:10px;padding:10px;font-size:12px;color:#d4e0d9}
-.region{position:absolute;border:1px solid #b7d4c04d;background:#23443b99;border-radius:50%;padding:7px 9px;font-size:11px;color:#e3f2e9}.r1{top:26%;left:50%}.r2{top:52%;left:13%}.r3{top:68%;left:48%}.r4{top:38%;left:75%}.r5{top:12%;left:16%}
-.pin{position:absolute;width:12px;height:12px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 4px #ffffff24}.p1{top:42%;left:58%;background:var(--pink)}.p2{top:60%;left:44%;background:var(--blue)}.p3{top:32%;left:29%;background:var(--green)}
-.maplinks{display:flex;gap:8px;flex-wrap:wrap;padding:12px}.action{background:#243845;border-color:#45677b;text-decoration:none;display:inline-block;font-size:13px}
-.cards{display:grid;gap:9px}.item{background:var(--panel);border:1px solid var(--line);border-radius:13px;padding:12px;display:flex;gap:10px;align-items:flex-start}.item .mark{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-weight:800;flex:none;background:var(--panel2)}.item strong{display:block;font-size:14px}.item small{display:block;color:var(--muted);margin-top:3px;line-height:1.4}.item label{margin-left:auto;display:flex;align-items:center;gap:5px;color:var(--muted);font-size:12px}
-.progress{height:8px;background:#26333e;border-radius:20px;overflow:hidden}.progress span{display:block;height:100%;background:var(--green);width:0}
-.statgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px}.stat{background:var(--panel);border:1px solid var(--line);padding:13px;border-radius:13px}.stat b{font-size:24px;display:block}.stat span{font-size:12px;color:var(--muted)}
-footer{padding:24px 14px 35px;text-align:center;color:var(--muted);font-size:11px}
-.notice{border:1px solid #65512b;background:#302819;border-radius:12px;padding:12px;font-size:12px;line-height:1.5;color:#f4dcae;margin:12px 0}
-@media(min-width:650px){.filters{grid-template-columns:repeat(3,minmax(0,1fr))}.map-art{min-height:420px}}
+:root{
+--bg:#0d1218;--panel:#151e27;--line:#2c3b48;
+--text:#f2f6f8;--muted:#9aabb8;
+--pink:#ff5577;--blue:#55b8ff;--green:#55d69a;
+--gold:#ffc45b;--purple:#b99aff
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);
+font:15px system-ui,Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#10151bf2;
+padding:15px;border-bottom:1px solid var(--line)}
+.brand{font-size:24px;font-weight:900;letter-spacing:4px}
+.sub{color:var(--muted);letter-spacing:3px;margin-top:3px}
+nav{display:flex;gap:8px;overflow-x:auto;padding:12px}
+nav button,.btn{background:var(--panel);color:var(--text);
+border:1px solid var(--line);border-radius:13px;padding:12px 16px}
+nav button.active{background:#244454;border-color:#65a9c5}
+main{padding:16px;max-width:900px;margin:auto}
+h2{font-size:21px}
+input{width:100%;padding:16px;background:var(--panel);
+border:1px solid var(--line);border-radius:13px;color:white;
+font-size:16px;margin:12px 0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.filter{padding:13px;background:var(--panel);border:1px solid var(--line);
+border-radius:13px;display:flex;align-items:center;gap:9px}
+.filter input{width:20px;margin:0;accent-color:#70b9ef}
+.dot{width:11px;height:11px;border-radius:50%;flex:none}
+.mapbox{margin-top:18px;border:1px solid var(--line);
+border-radius:18px;overflow:hidden;background:#102a2b}
+.maphead{padding:16px;color:#b8d2cf;letter-spacing:3px}
+#map{width:100%;height:auto;display:block;touch-action:pan-x pan-y}
+.land{fill:#183b38;stroke:#4a7165;stroke-width:3}
+.water{fill:#102b38}
+.road{fill:none;stroke:#41615b;stroke-width:2;stroke-dasharray:8 9}
+.region{fill:#b5d7c8;font-size:15px;letter-spacing:1px}
+.pin{cursor:pointer;stroke:#fff;stroke-width:3}
+.pin:focus{outline:none;stroke:#fff;stroke-width:6}
+.note{padding:13px;color:var(--muted);font-size:12px}
+.details{background:var(--panel);border:1px solid var(--line);
+padding:16px;border-radius:15px;margin-top:14px}
+.details p{color:var(--muted);line-height:1.5}
+.cards{display:grid;gap:10px;margin-top:16px}
+.card{background:var(--panel);border:1px solid var(--line);
+padding:14px;border-radius:13px;display:flex;gap:12px;align-items:center}
+.card input{width:20px;margin:0;accent-color:#55d69a}
+.card small{display:block;color:var(--muted);margin-top:4px}
+.tag{font-size:11px;color:var(--muted)}
+.hidden{display:none}
+.progress{background:#263641;height:9px;border-radius:9px;overflow:hidden}
+#bar{height:100%;width:0;background:var(--green)}
+footer{text-align:center;color:var(--muted);font-size:11px;padding:25px}
+@media(max-width:420px){.brand{font-size:21px}.filters{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
-<header><div class="brand"><div><h1>LEONIDA MAP</h1><small>GTA VI · EXPLORER</small></div><span class="pill">FAN PROJECT</span></div></header>
+<header>
+<div class="brand">LEONIDA MAP</div>
+<div class="sub">GTA VI · EXPLORER</div>
+</header>
 <nav>
-<button class="active" data-tab="map">Mapa</button><button data-tab="missions">Misiones</button><button data-tab="explore">Exploración</button><button data-tab="progress">Progreso</button>
+<button class="active" data-tab="mapa">Mapa</button>
+<button data-tab="misiones">Misiones</button>
+<button data-tab="exploracion">Exploración</button>
+<button data-tab="progreso">Progreso</button>
 </nav>
 <main>
-<section id="map" class="view active">
-<h2>Explora Leonida</h2><p class="sub">Tu centro de control para misiones, lugares y descubrimientos.</p>
-<input id="search" class="search" placeholder="Buscar misión, lugar o categoría…" autocomplete="off">
-<div class="filters" id="filters">
-<label class="filter"><input type="checkbox" data-cat="main" checked><i class="dot main"></i>Misiones principales</label>
-<label class="filter"><input type="checkbox" data-cat="side" checked><i class="dot side"></i>Misiones secundarias</label>
-<label class="filter"><input type="checkbox" data-cat="poi" checked><i class="dot poi"></i>Puntos de interés</label>
-<label class="filter"><input type="checkbox" data-cat="secret" checked><i class="dot secret"></i>Secretos</label>
-<label class="filter"><input type="checkbox" data-cat="activity" checked><i class="dot activity"></i>Actividades</label>
+<section id="mapa">
+<h2>Explora Leonida</h2>
+<p style="color:var(--muted)">Tu centro de control para misiones, lugares y descubrimientos.</p>
+<input id="search" placeholder="Buscar misión, lugar o categoría...">
+<div class="filters">
+<label class="filter"><input type="checkbox" checked data-filter="principal"><span class="dot" style="background:var(--pink)"></span>Misiones principales</label>
+<label class="filter"><input type="checkbox" checked data-filter="secundaria"><span class="dot" style="background:var(--blue)"></span>Misiones secundarias</label>
+<label class="filter"><input type="checkbox" checked data-filter="interes"><span class="dot" style="background:var(--green)"></span>Puntos de interés</label>
+<label class="filter"><input type="checkbox" checked data-filter="secreto"><span class="dot" style="background:var(--gold)"></span>Secretos</label>
+<label class="filter"><input type="checkbox" checked data-filter="actividad"><span class="dot" style="background:var(--purple)"></span>Actividades</label>
 </div>
 <div class="mapbox">
-<div class="map-art"><div class="map-title">THE GREAT STATE OF LEONIDA</div>
-<span class="region r1">VICE CITY</span><span class="region r2">PORT GELLHORN</span><span class="region r3">GRASSRIVERS</span><span class="region r4">THE KEYS</span><span class="region r5">MOUNT KALAGA</span>
-<i class="pin p1"></i><i class="pin p2"></i><i class="pin p3"></i>
-<div class="map-note">Vista de maqueta: la cartografía geográfica real y los marcadores se incorporarán en la siguiente fase. No representa todavía la forma ni las coordenadas exactas del mapa del juego.</div></div>
-<div class="maplinks"><a class="action" href="https://www.rockstargames.com/VI" target="_blank" rel="noopener">Web oficial de GTA VI ↗</a><a class="action" href="https://gta6central.fr/en/map" target="_blank" rel="noopener">Consultar mapa interactivo ↗</a></div>
+<div class="maphead">THE GREAT STATE OF LEONIDA</div>
+<svg id="map" viewBox="0 0 700 490" aria-label="Mapa esquemático interactivo de Leonida">
+<rect class="water" width="700" height="490"/>
+<path class="land" d="M0 20 L250 0 390 35 480 15 600 65 700 45 700 320 650 350 610 420 500 450 430 410 350 460 260 420 180 445 110 390 35 370 0 280Z"/>
+<path class="road" d="M40 100 Q250 180 640 100 M10 270 Q300 200 680 300 M150 0 Q250 240 400 480 M500 0 Q450 200 620 480"/>
+<ellipse cx="450" cy="170" rx="100" ry="70" fill="#32675b" opacity=".45"/>
+<ellipse cx="180" cy="330" rx="120" ry="55" fill="#32675b" opacity=".4"/>
+<text class="region" x="400" y="175">VICE CITY</text>
+<text class="region" x="95" y="330">PORT GELLHORN</text>
+<text class="region" x="450" y="420">THE KEYS</text>
+<text class="region" x="80" y="80">MOUNT KALAGA</text>
+<text class="region" x="290" y="250">GRASSRIVERS</text>
+<g id="pins"></g>
+</svg>
+<div class="note">Mapa esquemático provisional. No representa todavía la cartografía ni las coordenadas exactas del juego.</div>
 </div>
-<div class="notice">Los marcadores de esta primera versión son una demostración de la interfaz, no ubicaciones confirmadas. Añadiremos datos contrastados y su fuente antes de publicarlos como definitivos.</div>
-<h2>Ubicaciones destacadas</h2><div id="mapResults" class="cards"></div>
+<div id="detail" class="details">
+<strong>Selecciona un marcador</strong>
+<p>Toca un punto del mapa para consultar su ficha.</p>
+</div>
+<h2>Ubicaciones destacadas</h2>
+<div id="cards" class="cards"></div>
 </section>
-<section id="missions" class="view"><h2>Misiones</h2><p class="sub">Separa la historia principal de las actividades opcionales. Los datos de muestra se sustituirán por el catálogo verificado.</p><div class="cards" id="missionResults"></div></section>
-<section id="explore" class="view"><h2>Exploración</h2><p class="sub">Lugares, establecimientos, secretos y actividades.</p><div class="cards" id="exploreResults"></div></section>
-<section id="progress" class="view"><h2>Mi progreso</h2><p class="sub">Tus marcas se guardan en este dispositivo.</p><div class="statgrid"><div class="stat"><b id="doneCount">0</b><span>Elementos completados</span></div><div class="stat"><b id="totalCount">0</b><span>Elementos registrados</span></div></div><h2 style="margin-top:20px">Progreso general</h2><div class="progress"><span id="bar"></span></div><p class="sub" id="percent">0 % completado</p><button class="action" id="reset">Reiniciar progreso</button></section>
+<section id="misiones" class="hidden">
+<h2>Misiones</h2>
+<p style="color:var(--muted)">Consulta y sigue las misiones registradas.</p>
+<div id="missionCards" class="cards"></div>
+</section>
+<section id="exploracion" class="hidden">
+<h2>Exploración</h2>
+<p style="color:var(--muted)">Lugares, secretos y actividades.</p>
+<div id="exploreCards" class="cards"></div>
+</section>
+<section id="progreso" class="hidden">
+<h2>Tu progreso</h2>
+<p id="count">0 de 0 completados</p>
+<div class="progress"><div id="bar"></div></div>
+<div id="progressCards" class="cards"></div>
+</section>
 </main>
 <footer>LEONIDA MAP · Proyecto independiente de fans. No afiliado a Rockstar Games ni Take-Two.</footer>
 <script>
-const entries=[
-{id:"demo-main",cat:"main",name:"Ejemplo de misión principal",area:"Pendiente de catálogo verificado",desc:"Ficha de demostración. Añadiremos capítulo, requisitos y ubicación confirmada."},
-{id:"demo-side",cat:"side",name:"Ejemplo de misión secundaria",area:"Pendiente de catálogo verificado",desc:"Ficha de demostración para encargos y personajes."},
-{id:"vice-city",cat:"poi",name:"Vice City",area:"Vice-Dale County · Cuadrícula G7",desc:"Ciudad identificada en la cartografía oficial de Leonida."},
-{id:"port-gellhorn",cat:"poi",name:"Port Gellhorn",area:"Kelly County · Cuadrícula E3",desc:"Localidad identificada en la cartografía oficial de Leonida."},
-{id:"mount-kalaga",cat:"poi",name:"Mount Kalaga National Park",area:"Lummox County · Cuadrícula C5",desc:"Parque nacional identificado en la cartografía oficial."},
-{id:"demo-secret",cat:"secret",name:"Ejemplo de secreto",area:"Ubicación sin confirmar",desc:"Espacio reservado para easter eggs y descubrimientos verificados."},
-{id:"demo-activity",cat:"activity",name:"Ejemplo de actividad",area:"Pendiente de catálogo verificado",desc:"Espacio reservado para actividades y desafíos."}
+const places=[
+{id:1,name:"Ejemplo de misión principal",type:"principal",region:"Vice City",desc:"Misión principal pendiente de verificar.",x:410,y:220},
+{id:2,name:"Ejemplo de misión secundaria",type:"secundaria",region:"Port Gellhorn",desc:"Misión secundaria pendiente de verificar.",x:210,y:330},
+{id:3,name:"Vice City",type:"interes",region:"Vice-Dale County",desc:"Ciudad identificada en la cartografía de Leonida.",x:460,y:165},
+{id:4,name:"Port Gellhorn",type:"interes",region:"Kelly County",desc:"Localidad identificada en Leonida.",x:150,y:350},
+{id:5,name:"Mount Kalaga National Park",type:"interes",region:"Leonida",desc:"Parque nacional de Leonida.",x:170,y:100},
+{id:6,name:"Ejemplo de secreto",type:"secreto",region:"Por confirmar",desc:"Ubicación pendiente de verificar.",x:560,y:270},
+{id:7,name:"Ejemplo de actividad",type:"actividad",region:"Por confirmar",desc:"Actividad pendiente de verificar.",x:350,y:390}
 ];
-const labels={main:"Misión principal",side:"Misión secundaria",poi:"Punto de interés",secret:"Secreto",activity:"Actividad"};
-const symbols={main:"M",side:"S",poi:"★",secret:"?",activity:"◆"};
-let done=JSON.parse(localStorage.getItem("leonidaDone")||"{}");
-const enabled=()=>Object.fromEntries([...document.querySelectorAll("[data-cat]")].map(x=>[x.dataset.cat,x.checked]));
-function card(e){let d=document.createElement("article");d.className="item";d.innerHTML=`<span class="mark">${symbols[e.cat]}</span><div><strong>${e.name}</strong><small>${labels[e.cat]} · ${e.area}<br>${e.desc}</small></div><label><input type="checkbox" data-done="${e.id}" ${done[e.id]?"checked":""}> Hecho</label>`;return d}
-function render(){let q=document.querySelector("#search").value.toLowerCase(),on=enabled();let filtered=entries.filter(e=>on[e.cat]&&(e.name+" "+e.area+" "+e.desc).toLowerCase().includes(q));
-for(let id of ["mapResults","missionResults","exploreResults"])document.getElementById(id).replaceChildren();
-filtered.forEach(e=>{document.querySelector("#mapResults").append(card(e));if(e.cat==="main"||e.cat==="side")document.querySelector("#missionResults").append(card(e));if(["poi","secret","activity"].includes(e.cat))document.querySelector("#exploreResults").append(card(e))});
-if(!document.querySelector("#mapResults").children.length)document.querySelector("#mapResults").innerHTML='<p class="sub">No hay resultados con esos filtros.</p>';
-document.querySelectorAll("[data-done]").forEach(x=>x.addEventListener("change",()=>{done[x.dataset.done]=x.checked;localStorage.setItem("leonidaDone",JSON.stringify(done));stats()}));stats()}
-function stats(){let n=Object.values(done).filter(Boolean).length;document.querySelector("#doneCount").textContent=n;document.querySelector("#totalCount").textContent=entries.length;let p=Math.round(n/entries.length*100);document.querySelector("#bar").style.width=p+"%";document.querySelector("#percent").textContent=p+" % completado"}
-document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{document.querySelectorAll("nav button").forEach(x=>x.classList.toggle("active",x===b));document.querySelectorAll(".view").forEach(x=>x.classList.toggle("active",x.id===b.dataset.tab))}));
-document.querySelector("#search").addEventListener("input",render);document.querySelectorAll("[data-cat]").forEach(x=>x.addEventListener("change",render));
-document.querySelector("#reset").addEventListener("click",()=>{if(confirm("¿Borrar todo tu progreso guardado en este dispositivo?")){done={};localStorage.removeItem("leonidaDone");render()}});
-if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
+const colors={principal:"#ff5577",secundaria:"#55b8ff",interes:"#55d69a",secreto:"#ffc45b",actividad:"#b99aff"};
+let completed=JSON.parse(localStorage.getItem("leonidaDone")||"[]");
+let selected=null;
+const $=id=>document.getElementById(id);
+function visible(p){
+const f=document.querySelector('[data-filter="'+p.type+'"]');
+return f&&f.checked&&((p.name+" "+p.region+" "+p.desc).toLowerCase().includes($("search").value.toLowerCase()));
+}
+function card(p){
+return `<div class="card"><span class="dot" style="background:${colors[p.type]}"></span><div style="flex:1"><strong>${p.name}</strong><small>${p.region} · ${p.desc}</small></div><label><input type="checkbox" data-done="${p.id}" ${completed.includes(p.id)?"checked":""}></label></div>`;
+}
+function render(){
+$("pins").innerHTML=places.filter(visible).map(p=>`<circle class="pin" tabindex="0" role="button" aria-label="${p.name}" cx="${p.x}" cy="${p.y}" r="11" fill="${colors[p.type]}" data-id="${p.id}"/>`).join("");
+$("cards").innerHTML=places.filter(visible).map(card).join("");
+$("missionCards").innerHTML=places.filter(p=>["principal","secundaria"].includes(p.type)).map(card).join("");
+$("exploreCards").innerHTML=places.filter(p=>["interes","secreto","actividad"].includes(p.type)).map(card).join("");
+$("progressCards").innerHTML=places.map(card).join("");
+$("count").textContent=completed.length+" de "+places.length+" completados";
+$("bar").style.width=(completed.length/places.length*100)+"%";
+}
+function detail(id){
+const p=places.find(x=>x.id===Number(id));if(!p)return;
+selected=p;
+$("detail").innerHTML=`<strong>${p.name}</strong><p>${p.desc}</p><p>Región: ${p.region}</p><label><input type="checkbox" data-done="${p.id}" ${completed.includes(p.id)?"checked":""}> Marcar como completado</label>`;
+}
+document.addEventListener("click",e=>{
+const pin=e.target.closest("[data-id]");
+if(pin)detail(pin.dataset.id);
+const done=e.target.closest("[data-done]");
+if(done){
+const id=Number(done.dataset.done);
+if(done.checked&&!completed.includes(id))completed.push(id);
+if(!done.checked)completed=completed.filter(x=>x!==id);
+localStorage.setItem("leonidaDone",JSON.stringify(completed));
+render();
+if(selected)detail(selected.id);
+}
+});
+document.querySelectorAll("[data-filter]").forEach(x=>x.addEventListener("change",render));
+$("search").addEventListener("input",render);
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{
+document.querySelectorAll("nav button").forEach(x=>x.classList.remove("active"));
+b.classList.add("active");
+["mapa","misiones","exploracion","progreso"].forEach(t=>$(t).classList.toggle("hidden",t!==b.dataset.tab));
+}));
 render();
 </script>
-</body></html>
+</body>
+</html>
